@@ -1,0 +1,577 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+:root[data-theme="dark"] {
+  --ym-bg: #0b0b0f;
+  --ym-surface: #15151b;
+  --ym-surface-2: #1b1b23;
+  --ym-border: #2a2a34;
+  --ym-text: #f2f3f7;
+  --ym-muted: #b2b6c2;
+  --ym-accent: #ff3b3b;
+  --ym-hover: #272733;
+}
+
+:root[data-theme="light"] {
+  --ym-bg: #f4f4f4;
+  --ym-surface: #ffffff;
+  --ym-surface-2: #f0f0f0;
+  --ym-border: #dddddd;
+  --ym-text: #151515;
+  --ym-muted: #555555;
+  --ym-accent: #d00b0b;
+  --ym-hover: #ececec;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--ym-bg);
+  color: var(--ym-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+}
+
+.ym-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 0.75rem;
+  padding-bottom: 7.5rem;
+}
+
+@media (min-width: 1024px) {
+  .ym-layout {
+    grid-template-columns: 14rem minmax(0, 1fr);
+    padding: 1rem;
+    padding-bottom: 8rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ym-layout {
+    grid-template-columns: 14rem minmax(0, 1fr) 20rem;
+  }
+}
+
+.ym-sidebar,
+.ym-queue-panel,
+.ym-topbar,
+.ym-main,
+.ym-player-wrap {
+  border: 1px solid var(--ym-border);
+  background: var(--ym-surface);
+}
+
+.ym-sidebar,
+.ym-queue-panel {
+  position: sticky;
+  top: 1rem;
+  height: calc(100vh - 10rem);
+  border-radius: 1rem;
+  backdrop-filter: blur(4px);
+}
+
+.ym-sidebar {
+  padding: 1rem;
+}
+
+.ym-sidebar-compact .ym-brand {
+  display: none;
+}
+
+.ym-sidebar-compact .ym-nav-link {
+  justify-content: center;
+}
+
+.ym-sidebar-compact .ym-nav-link span:last-child {
+  display: none;
+}
+
+.ym-brand {
+  margin-bottom: 1.2rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ym-muted);
+  letter-spacing: 0.03em;
+}
+
+.ym-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 999px;
+  padding: 0.55rem 0.8rem;
+  color: var(--ym-muted);
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+
+.ym-nav-link:hover {
+  background: var(--ym-hover);
+  color: var(--ym-text);
+  transform: translateX(2px);
+}
+
+.ym-nav-link-active {
+  background: color-mix(in oklab, var(--ym-accent) 28%, var(--ym-surface));
+  color: var(--ym-text);
+}
+
+.ym-nav-icon {
+  display: inline-flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  background: var(--ym-surface-2);
+}
+
+.ym-main-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.ym-topbar {
+  border-radius: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem;
+}
+
+.ym-search-wrap {
+  flex: 1;
+  max-width: 40rem;
+  margin-inline: auto;
+  position: relative;
+}
+
+.ym-search-icon {
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ym-muted);
+}
+
+.ym-search-input {
+  width: 100%;
+  border: 1px solid var(--ym-border);
+  background: var(--ym-surface-2);
+  color: var(--ym-text);
+  border-radius: 999px;
+  padding: 0.65rem 0.9rem 0.65rem 2.2rem;
+  outline: none;
+}
+
+.ym-search-input:focus {
+  border-color: color-mix(in oklab, var(--ym-accent) 60%, var(--ym-border));
+}
+
+.ym-icon-btn,
+.ym-chip {
+  border: 1px solid var(--ym-border);
+  background: var(--ym-surface-2);
+  color: var(--ym-text);
+  border-radius: 999px;
+  padding: 0.45rem 0.7rem;
+  transition: transform .18s ease, background-color .18s ease, opacity .18s ease;
+}
+
+.ym-icon-btn:hover,
+.ym-chip:hover {
+  background: var(--ym-hover);
+}
+
+.ym-icon-btn:active,
+.ym-chip:active {
+  transform: scale(0.97);
+}
+
+.ym-main {
+  border-radius: 1rem;
+  padding: 1rem;
+  animation: ym-fade-up .18s ease;
+}
+
+.ym-section-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.ym-row {
+  display: flex;
+  gap: 0.8rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.2rem;
+}
+
+.ym-row > * {
+  scroll-snap-align: start;
+  flex: 0 0 10.5rem;
+}
+
+.ym-card {
+  border-radius: 0.9rem;
+  background: var(--ym-surface-2);
+  border: 1px solid var(--ym-border);
+  padding: 0.55rem;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  will-change: transform;
+}
+
+.ym-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.26);
+  filter: brightness(1.12);
+}
+
+.ym-artwork {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: 0.65rem;
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  background: #262626;
+}
+
+.ym-artwork img,
+.ym-artwork-fallback {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ym-artwork-fallback {
+  background: linear-gradient(140deg, #303030, #1f1f1f);
+}
+
+.ym-card-meta {
+  margin-top: 0.45rem;
+}
+
+.ym-card-meta h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ym-card-meta p {
+  margin: 0.1rem 0 0;
+  color: var(--ym-muted);
+  font-size: 0.78rem;
+}
+
+.ym-muted-text {
+  color: var(--ym-muted);
+  font-size: 0.86rem;
+}
+
+.ym-skeleton-card {
+  height: 11.4rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(90deg, #232323, #2a2a2a, #232323);
+  background-size: 200% 100%;
+  animation: ym-shimmer 1s linear infinite;
+}
+
+.ym-queue-panel {
+  padding: 0.8rem;
+}
+
+.ym-queue-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.ym-queue-header h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.ym-queue-list {
+  overflow-y: auto;
+  max-height: calc(100% - 2.3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.ym-queue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--ym-surface-2);
+  border: 1px solid var(--ym-border);
+  border-radius: 0.75rem;
+  padding: 0.45rem;
+}
+
+.ym-queue-item-active {
+  border-color: color-mix(in oklab, var(--ym-accent) 58%, var(--ym-border));
+  background: color-mix(in oklab, var(--ym-accent) 17%, var(--ym-surface-2));
+}
+
+.ym-player-wrap {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 50;
+  border-radius: 1rem;
+  padding: 0.7rem;
+  backdrop-filter: blur(5px);
+}
+
+.ym-toggle-active {
+  background: color-mix(in oklab, var(--ym-accent) 24%, var(--ym-surface-2));
+  color: #ffd8d8;
+}
+
+.ym-cover-frame {
+  width: 2.75rem;
+  height: 2.75rem;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  background: #252530;
+  flex: 0 0 auto;
+}
+
+.ym-cover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: ym-cover-fade .2s ease;
+}
+
+.ym-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: rgba(3, 3, 6, 0.72);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: ym-modal-fade .2s ease;
+}
+
+.ym-auth-modal {
+  width: min(30rem, 100%);
+  border-radius: 1rem;
+  border: 1px solid var(--ym-border);
+  background: var(--ym-surface);
+  padding: 1rem;
+  animation: ym-modal-scale .2s ease;
+}
+
+.ym-auth-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.ym-auth-head h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.ym-auth-tabs {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.ym-chip-active {
+  background: color-mix(in oklab, var(--ym-accent) 30%, var(--ym-surface-2));
+  color: var(--ym-text);
+}
+
+.ym-auth-form {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.ym-auth-label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--ym-muted);
+}
+
+.ym-auth-error {
+  margin: 0;
+  color: #ff9f9f;
+  font-size: 0.83rem;
+}
+
+.ym-auth-submit {
+  border: 1px solid color-mix(in oklab, var(--ym-accent) 45%, var(--ym-border));
+  background: var(--ym-accent);
+  color: white;
+  border-radius: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  font-weight: 600;
+  transition: transform .2s ease, filter .2s ease, opacity .2s ease;
+}
+
+.ym-auth-submit:hover {
+  filter: brightness(1.08);
+}
+
+.ym-auth-submit:active {
+  transform: scale(0.97);
+}
+
+.ym-auth-submit:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.ym-auth-submit-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ym-auth-switch {
+  border: 0;
+  background: transparent;
+  color: var(--ym-muted);
+  padding: 0.25rem;
+  text-align: left;
+}
+
+.ym-spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: white;
+  border-radius: 999px;
+  animation: ym-spin .7s linear infinite;
+}
+
+@media (min-width: 1024px) {
+  .ym-player-wrap {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+.ym-mobile-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 60;
+  display: flex;
+}
+
+.ym-mobile-sidebar {
+  width: 15.5rem;
+  margin: 0.65rem;
+}
+
+.ym-mobile-queue {
+  width: min(26rem, calc(100vw - 1.3rem));
+  margin: 0.65rem;
+  margin-left: auto;
+}
+
+.ym-queue-floating {
+  position: static;
+  top: auto;
+  height: calc(100vh - 1.3rem);
+}
+
+@media (max-width: 639px) {
+  .ym-layout {
+    padding: 0.6rem;
+    padding-bottom: 8.7rem;
+  }
+
+  .ym-player-wrap {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.5rem;
+    padding: 0.6rem;
+    border-radius: 0.85rem;
+  }
+}
+
+@keyframes ym-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ym-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes ym-cover-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ym-modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ym-modal-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ym-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
